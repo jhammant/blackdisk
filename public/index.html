@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Black Disk: the dark million-Sun object in B1938+666</title>
+<meta name="description" content="An interactive explainer: how astronomers weighed an invisible, million-solar-mass object 10 billion light-years away by the dent it leaves in bent light, and why its shape is a puzzle.">
+<meta property="og:title" content="Black Disk: a dark lump with a million Suns' worth of mass">
+<meta property="og:description" content="Bend light yourself, weigh the invisible, and see what the papers actually say.">
+<meta name="theme-color" content="#06070b">
+<link rel="stylesheet" href="./style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%23ffb454' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23000'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">B1938+666 · gravitational imaging · 2025–26</p>
+    <h1>A dark lump with a million Suns' worth of mass</h1>
+    <p class="lede">About ten billion light-years away, something bends light as hard as a million Suns would, yet no light has been seen coming from it. Astronomers found it by the dent it leaves in the stretched-out image of a more distant galaxy. Nobody knows yet what it is. Below, you can bend the light yourself, see how it was weighed, and check what the research actually says.</p>
+    <dl class="stats">
+      <div><dt>Mass within 80 parsecs</dt><dd>1.13<span>million Suns (± 0.04)</span></dd></div>
+      <div><dt>Detection strength</dt><dd>26σ<span>5σ is the usual bar</span></dd></div>
+      <div><dt>Distance today</dt><dd>~10<span>billion light-years</span></dd></div>
+      <div><dt>Light seen from it</dt><dd>None<span>so far</span></dd></div>
+    </dl>
+  </div>
+</header>
+
+<main>
+
+<section id="lens" class="wrap">
+  <h2><span class="num">1</span> Seeing something invisible by the light it bends</h2>
+  <div class="cols">
+    <div class="prose">
+      <p>A giant galaxy sits almost exactly in front of a more distant radio galaxy. Its gravity bends the background light into a ring with bright arcs, a <em>gravitational lens</em>.</p>
+      <p>Any extra lump of mass near an arc adds a small bend of its own and leaves a dent. Measure the dent and you have weighed the lump without seeing it. This is <em>gravitational imaging</em>.</p>
+      <p class="hint">Drag the <b class="cy">cyan ring</b> to move the clump. Drag the source in the small panel to move the background galaxy. Then try the real mass.</p>
+    </div>
+    <figure class="playground">
+      <div class="stage">
+        <canvas id="sky" width="640" height="640" aria-label="Simulated radio image of the lensed arcs, with a draggable dark clump"></canvas>
+        <div class="inset">
+          <canvas id="src" width="160" height="160" aria-label="Source plane: where the background radio galaxy really is. Drag to move it."></canvas>
+          <span>where the source really is</span>
+        </div>
+        <div class="scalebar"><i></i><span id="scaleLabel">100 mas</span></div>
+      </div>
+      <div class="controls">
+        <label class="ctl">
+          <span class="lab">Clump mass <output id="massOut"></output></span>
+          <input id="mass" type="range" min="6" max="9.5" step="0.01" value="8.28" aria-describedby="massOut">
+        </label>
+        <div class="chips" role="group" aria-label="Mass presets">
+          <button data-mass="6.053">This object · 1.13 million</button>
+          <button data-mass="8.279">2012 clump · 190 million</button>
+          <button data-mass="9.3">Exaggerated · 2 billion</button>
+        </div>
+        <div class="seg" role="radiogroup" aria-label="Clump shape">
+          <span class="lab">Shape</span>
+          <button role="radio" data-shape="point">Point (black hole)</button>
+          <button role="radio" data-shape="measured" aria-checked="true">Core + flat disk (measured)</button>
+          <button role="radio" data-shape="spread">Spread out (CDM-like)</button>
+        </div>
+        <div class="seg" role="radiogroup" aria-label="Telescope">
+          <span class="lab">Telescope</span>
+          <button role="radio" data-scope="dish">One dish</button>
+          <button role="radio" data-scope="keck">Keck infrared</button>
+          <button role="radio" data-scope="vlbi" aria-checked="true">Earth-sized array</button>
+        </div>
+        <div class="seg" role="radiogroup" aria-label="View">
+          <span class="lab">Show</span>
+          <button role="radio" data-view="image" aria-checked="true">The image</button>
+          <button role="radio" data-view="diff">Only what the clump changes</button>
+        </div>
+        <label class="toggle"><input id="showClump" type="checkbox" checked> Mark where the clump is</label>
+        <p class="readout" id="readout" aria-live="polite"></p>
+      </div>
+      <figcaption>Roughly to scale. The panel is about 1.3 arcseconds across, and the arc width, clump sizes and telescope sharpness follow the published numbers. The galaxy's mass and the source's shape are simplified.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="scope" class="wrap">
+  <h2><span class="num">2</span> A telescope the size of the Earth</h2>
+  <div class="cols">
+    <div class="prose">
+      <p>The arc is only a few thousandths of an arcsecond wide, and no single telescope can see detail that fine. So the team linked radio dishes across the US and Europe: the 100-metre Green Bank Telescope, the Very Long Baseline Array and the European VLBI Network. They recorded the same signal and combined it at the Joint Institute for VLBI (JIVE) in the Netherlands.</p>
+      <p>Linked together, the dishes see detail as finely as one dish as wide as the distance between them. The Max Planck release says the result is about <strong>13 times sharper</strong> than adaptive-optics infrared images from the Keck telescopes.</p>
+    </div>
+    <div class="panel">
+      <label class="ctl">
+        <span class="lab">Width of the telescope <output id="apOut"></output></span>
+        <input id="aperture" type="range" min="2" max="7.105" step="0.005" value="7.0">
+      </label>
+      <div class="ticks" aria-hidden="true"></div>
+      <div class="bigread">
+        <div><b id="resOut"></b><span>smallest detail it can see</span></div>
+        <div><b id="coinOut"></b><span>a 1-euro coin could be spotted from this far away</span></div>
+      </div>
+      <p class="small">Uses the diffraction limit, 1.22 λ / D, at a radio wavelength of about 18 cm (1.7 GHz, the frequency reported in news coverage). Real arrays fill in the picture from many baselines, but the limit sets the sharpness.</p>
+    </div>
+  </div>
+</section>
+
+<section id="time" class="wrap">
+  <h2><span class="num">3</span> How far away, and how long ago</h2>
+  <div class="prose wide">
+    <p>The light reaching us now passed the lensing galaxy when the universe was about <strong>6.5 billion years old</strong>, before the Sun existed. That light has been travelling for more than 7 billion years, yet the object is now about <strong>10 billion light-years</strong> away. The universe kept expanding while the light was on its way. Tap a moment on the timeline.</p>
+  </div>
+  <div class="timeline" id="timeline" role="list"></div>
+  <p class="tl-detail" id="tlDetail" aria-live="polite"></p>
+</section>
+
+<section id="mass" class="wrap">
+  <h2><span class="num">4</span> How light is a million Suns?</h2>
+  <div class="prose wide">
+    <p>For a galaxy-scale object, not much. Gravitational imaging had found dark lumps before, but they were hundreds or thousands of times heavier. This one is the lightest found this way <strong>by about a factor of 100</strong>, which is why it matters: it probes the small scales where theories of dark matter disagree. The scale below is logarithmic, so each step is ten times heavier. Hover or tap a dot.</p>
+  </div>
+  <div class="ladder" id="ladder"></div>
+  <p class="tl-detail" id="ladderDetail" aria-live="polite"></p>
+</section>
+
+<section id="shape" class="wrap">
+  <h2><span class="num">5</span> The strange part is its shape</h2>
+  <div class="cols">
+    <div class="prose">
+      <p>The lens doesn't just weigh the object. The exact shape of the dent shows how the mass is spread out. Vegetti and colleagues found a tiny, unresolved centre no more than <strong>10 parsecs</strong> across, inside a broad, almost flat disk of mass that stops sharply at <strong>139 parsecs</strong>. The Max Planck release says the compact centre holds about <strong>a quarter</strong> of the total mass.</p>
+      <p>That isn't what a clump of ordinary <em>cold dark matter</em> should look like. In Simon White's words, the standard model predicts many starless lumps of about this mass, "but it predicts a structure for them which is very different, in particular much less centrally concentrated."</p>
+      <div class="seg" role="radiogroup" aria-label="Profile to show">
+        <span class="lab">Show</span>
+        <button role="radio" data-prof="both" aria-checked="true">Both</button>
+        <button role="radio" data-prof="measured">Measured</button>
+        <button role="radio" data-prof="cdm">Cold dark matter</button>
+      </div>
+    </div>
+    <figure class="panel">
+      <svg id="profile" viewBox="0 0 520 320" role="img" aria-labelledby="profTitle">
+        <title id="profTitle">Schematic: how densely mass is packed against distance from the centre. Measured: a spike under 10 parsecs, a flat plateau, and a sharp edge at 139 parsecs. Cold dark matter: a smooth, gentle decline.</title>
+      </svg>
+      <figcaption>Schematic, drawn from the shapes the paper abstract and the press release describe. These are not fitted curves.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="suspects" class="wrap">
+  <h2><span class="num">6</span> The suspects</h2>
+  <div class="prose wide"><p>What could be heavy, compact, dark and flat-edged? Here's how each candidate fares in the published sources. Open a card for the reasoning.</p></div>
+  <div class="cards" id="cards"></div>
+</section>
+
+<section id="claims" class="wrap">
+  <h2><span class="num">7</span> Reading the headlines</h2>
+  <div class="prose wide">
+    <p>News coverage, including the <a href="https://www.abovethenormnews.com/2026/11/26/dark-matter-object/" rel="noopener">Above The Norm News piece of 26 November 2026</a> that prompted this page, adds many details. We checked them against the two paper abstracts and the Max Planck press release. "Not in the sources checked" doesn't mean wrong. The full papers are longer than their abstracts, and we haven't checked them line by line.</p>
+  </div>
+  <div class="filters" role="group" aria-label="Filter claims">
+    <button data-f="all" aria-pressed="true">All</button>
+    <button data-f="ok" aria-pressed="false">Matches</button>
+    <button data-f="soft" aria-pressed="false">Softer in the source</button>
+    <button data-f="na" aria-pressed="false">Not in sources checked</button>
+  </div>
+  <ul class="claims" id="claimList"></ul>
+</section>
+
+<section id="sources" class="wrap">
+  <h2>Sources</h2>
+  <ul class="sources">
+    <li>Powell, McKean, Vegetti, Spingola, White &amp; Fassnacht, "A million-solar-mass object detected at a cosmological distance via its gravitational perturbation to a strong lens system", <i>Nature Astronomy</i>, 9 Oct 2025. <a href="https://doi.org/10.1038/s41550-025-02651-2" rel="noopener">doi:10.1038/s41550-025-02651-2</a> · <a href="https://arxiv.org/abs/2510.07382" rel="noopener">arXiv:2510.07382</a></li>
+    <li>Vegetti, White, McKean, Powell, Spingola, Massari, Despali &amp; Fassnacht, "A possible challenge for Cold and Warm Dark Matter", <i>Nature Astronomy</i>, 5 Jan 2026. <a href="https://doi.org/10.1038/s41550-025-02746-w" rel="noopener">doi:10.1038/s41550-025-02746-w</a> · <a href="https://arxiv.org/abs/2601.02466" rel="noopener">arXiv:2601.02466</a></li>
+    <li>Max Planck Society, "Astronomers 'image' a mysterious dark object in the distant Universe", 14 Jan 2026. <a href="https://www.mpg.de/25518363/mysterious-dark-object-in-space" rel="noopener">mpg.de</a></li>
+    <li>Earlier detections by the same method: Vegetti et al. 2010, <i>MNRAS</i> 408, 1969 (SDSS J0946+1006); Vegetti et al. 2012, <i>Nature</i> 481, 341 (B1938+666).</li>
+  </ul>
+</section>
+
+</main>
+
+<footer class="wrap">
+  <p>An independent explainer, not affiliated with the researchers or the Max Planck Society. All images are simulations made in your browser. Nothing here is a photo of the object. <a href="https://github.com/jhammant/blackdisk" rel="noopener">Source on GitHub</a> (MIT). Spotted a mistake? Open an issue.</p>
+</footer>
+
+<script type="module" src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "name": "blackdisk",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Interactive explainer: a dark, million-solar-mass object found by gravitational imaging in B1938+666",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  }
+}
