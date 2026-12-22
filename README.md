@@ -35,7 +35,7 @@ cd public && python3 -m http.server 8000
 # open http://localhost:8000
 ```
 
-Tests for the lensing and telescope maths (Node 20+):
+Tests for the lensing and telescope maths (Node 22+):
 
 ```bash
 npm test
