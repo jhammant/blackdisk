@@ -41,14 +41,23 @@ Tests for the lensing and telescope maths (Node 20+):
 npm test
 ```
 
+The share picture, `public/og.png`, is drawn by the page's own ray tracer and styles. To make it again after changing either (Node 22+ and Chrome or Chromium; set `CHROME` to the program's path if it isn't found):
+
+```bash
+npm run og
+```
+
 ## Files
 
 ```text
 public/index.html   page and copy
 public/style.css    styles
 public/lens.js      ray tracing, clump profiles, diffraction limit (pure functions)
+public/ember.js     colour scale for the simulated images
 public/app.js       interactive pieces
-test/               node:test checks for lens.js
+public/og.png       share picture, made by tools/og.mjs
+tools/              the share picture's layout and the script that renders it
+test/               node:test checks for the maths, the share tags and the picture
 ```
 
 ## Licence

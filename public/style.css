@@ -17,7 +17,8 @@
 html { background: var(--bg); color: var(--ink); }
 body { margin: 0; font: 17px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
 a { color: var(--ember); text-underline-offset: 3px; }
-.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+/* Sides only: .wrap also sits on sections and the footer, which set their own space above and below. */
+.wrap { max-width: 1120px; margin-inline: auto; padding-inline: 24px; }
 
 .hero {
   padding: 96px 0 56px;

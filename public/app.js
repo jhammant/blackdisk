@@ -2,6 +2,7 @@ import {
   SYSTEM, clumpEinsteinRadius, parsecsToUnits, renderField, sourceBrightness,
   resolutionMas, coinDistanceKm,
 } from './lens.js';
+import { ember } from './ember.js';
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -92,11 +93,6 @@ function blockAverage(field, n, k) {
     }
   }
   return { data: out, m };
-}
-
-function ember(v) {
-  const t = Math.min(1, Math.max(0, v));
-  return [255 * Math.min(1, t * 2.2), 255 * Math.min(1, Math.max(0, t * 2.2 - 0.6)) * 0.82, 255 * Math.max(0, t * 3 - 2)];
 }
 
 function paint(field, m, mode, scale) {
