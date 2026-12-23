@@ -406,16 +406,16 @@ const claims = [
   ['ok', 'A lone black hole and a globular cluster are ruled out', 'Matches the Max Planck release: a black hole "weighing millions of solar masses" and "a large globular cluster".'],
   ['ok', 'A tiny core no more than 10 parsecs across, in a flat spread of mass out to 139 parsecs', 'Matches the Vegetti et al. abstract.'],
   ['ok', 'Lens galaxy at redshift 0.881, radio galaxy at 2.059', 'Consistent. Powell et al. place the object at 0.881, the lens galaxy\'s redshift, and the release cites a companion paper on the source at 2.059.'],
+  ['ok', 'The core weighs about 425,000 Suns', 'In the best-fitting model, the compact centre weighs 425,000 ± 21,000 Suns (Table 1, UD+PM row).'],
+  ['ok', 'The object is nicknamed V', 'The team calls it detection V (Methods, Data, p. 4).'],
   ['soft', 'An ultra-compact dwarf galaxy is a long shot', 'The release is more open: the object "could fall within the family of ultra-compact dwarf galaxies".'],
   ['soft', 'This knocks out a foundation stone of the standard model', 'The papers are more careful: "a possible challenge", and only "if the object is dark matter-dominated".'],
-  ['soft', 'The core weighs about 425,000 Suns', 'The release says the compact centre is "about a quarter of the total mass". The exact figure is not in the sources checked.'],
-  ['na', 'The object is nicknamed V', 'Not in the sources checked.'],
-  ['na', 'None of 23 explanations fits cleanly', 'The count of 23 is not in the sources checked. The release names a few alternatives tested.'],
-  ['na', 'Cold dark matter is ruled out at 8 to 17 sigma, and a CDM clump would need to be over 2,000 times more concentrated', 'Not in the sources checked. The abstract says "incompatible", conditionally, with no sigma or factor.'],
-  ['na', 'Dark matter must collide with a cross-section of about 800 cm² per gram', 'Not in the sources checked. Self-interacting dark matter is raised as a possibility, without a number in the abstract.'],
+  ['soft', 'None of 23 explanations fits cleanly', 'Of the 23 models tested (Tables 1 and 2), a flat disk with a compact centre fits the data best. The puzzle is why the disk ends so sharply (p. 3).'],
+  ['soft', 'Cold dark matter is ruled out at 8 to 17 sigma, and a CDM clump would need to be over 2,000 times more concentrated', 'The 8 to 17 sigma result holds only if dark matter makes up most of the object. For a clump in the lens galaxy, the fitted concentration is 7.25 on a log scale against a predicted 3.90, a factor of about 2,240 (Supplement, p. 16).'],
+  ['soft', 'Dark matter must collide with a cross-section of about 800 cm² per gram', 'One model of self-interacting dark matter gives a lower limit of 796 cm² per gram. That limit depends on the size of the halo and the orbital speeds within it (Supplement, p. 17).'],
   ['soft', 'Two other dark objects were found this way: a 190-million-Sun clump in the same lens and one of about a billion Suns in SDSS J0946+1006', 'The release says this is the third object of its type. The published detections are ~1.9 × 10⁸ Suns in B1938+666 (2012) and ~3.5 × 10⁹ Suns in SDSS J0946+1006 (2010 discovery paper).'],
 ];
-const TAGS = { ok: ['t-ok', 'Matches'], soft: ['t-soft', 'Softer in source'], na: ['t-na', 'Not in sources checked'] };
+const TAGS = { ok: ['t-ok', 'Matches'], soft: ['t-soft', 'Softer in source'] };
 $('#claimList').innerHTML = claims.map(([k, q, note]) => `
   <li data-k="${k}"><span class="tag ${TAGS[k][0]}">${TAGS[k][1]}</span><div><q>${q}</q><p>${note}</p></div></li>`).join('');
 for (const b of $$('.filters button')) {
