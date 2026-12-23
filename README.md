@@ -12,11 +12,11 @@ An interactive explainer for one of the strangest small objects found in the dis
 4. **Mass ladder.** A log scale from the Sun to the Milky Way, with the earlier dark-clump detections.
 5. **The shape problem.** A schematic profile of the measured structure against what cold dark matter predicts.
 6. **The suspects.** Black hole, globular cluster, ultra-compact dwarf, cold dark matter, warm dark matter, self-interacting dark matter, each with the verdict the sources give.
-7. **Reading the headlines.** Claims from news coverage checked against the paper abstracts and the Max Planck release.
+7. **Reading the headlines.** Claims from news coverage checked against the discovery abstract, the full follow-up paper and the Max Planck release.
 
 ## Accuracy
 
-Every figure on the page comes from one of the primary sources below, or is labelled as a rough figure, a schematic or "as reported in coverage". The claims check is deliberately conservative. "Not in the sources checked" means not found in the abstracts or the press release. It doesn't mean wrong. If you can point to a figure in the full papers, please open an issue or a PR.
+Every figure on the page comes from one of the primary sources below, or is labelled as a rough figure, a schematic or "as reported in coverage". The page and table references in the claims list point to the [full follow-up paper and its supplement](https://arxiv.org/pdf/2601.02466). A claim can be stronger than the evidence even when the numbers match.
 
 The playground is roughly to scale. The arc width, clump Einstein radius, 139-parsec disk and telescope resolutions use published values and a Planck-like cosmology. The lens galaxy is a singular isothermal sphere with mild shear, and the source is a simple two-lobed blob.
 
@@ -35,7 +35,7 @@ cd public && python3 -m http.server 8000
 # open http://localhost:8000
 ```
 
-Tests for the lensing and telescope maths (Node 22+):
+Tests for the maths, claims and sharing (Node 22+):
 
 ```bash
 npm test
@@ -57,7 +57,7 @@ public/ember.js     colour scale for the simulated images
 public/app.js       interactive pieces
 public/og.png       share picture, made by tools/og.mjs
 tools/              the share picture's layout and the script that renders it
-test/               node:test checks for the maths, the share tags and the picture
+test/               node:test checks for the maths, the claims, the share tags and the picture
 ```
 
 ## Licence
