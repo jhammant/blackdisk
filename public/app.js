@@ -404,7 +404,7 @@ const claims = [
   ['ok', 'About 10 billion light-years away; the light set out when the universe was 6.5 billion years old', 'Matches the Max Planck release. Both figures fit together once you allow for cosmic expansion (section 3).'],
   ['ok', 'Images about 13 times sharper than Keck\'s infrared views', 'Matches the Max Planck release ("a factor of 13 times better").'],
   ['ok', 'A lone black hole and a globular cluster are ruled out', 'Matches the Max Planck release: a black hole "weighing millions of solar masses" and "a large globular cluster".'],
-  ['ok', 'A tiny core no more than 10 parsecs across, in a flat spread of mass out to 139 parsecs', 'Matches the Vegetti et al. abstract.'],
+  ['ok', 'A tiny core no more than 10 parsecs in radius, in a flat spread of mass out to 139 parsecs', 'Matches the Vegetti et al. abstract.'],
   ['ok', 'Lens galaxy at redshift 0.881, radio galaxy at 2.059', 'Consistent. Powell et al. place the object at 0.881, the lens galaxy\'s redshift, and the release cites a companion paper on the source at 2.059.'],
   ['ok', 'The core weighs about 425,000 Suns', 'In the best-fitting model, the compact centre weighs 425,000 ± 21,000 Suns (Table 1, UD+PM row).'],
   ['ok', 'The object is nicknamed V', 'The team calls it detection V (Methods, Data, p. 4).'],
